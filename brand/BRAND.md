@@ -1,15 +1,31 @@
-# Bylda visual system (LinkedIn)
+# Bylda visual system for LinkedIn
 
-Canvas: 1080 x 1350 PNG (4:5 portrait).
-Colors: black #0A0A0B, pearl #F3F1EC, silver text #8C9199 / #9EA3AB, mono labels #7D828A,
-iridescent accents (from the logo ribbon) #C9C2F5 lavender, #F1D9CB peach, accent ink #5B4FC4 on pearl.
-Type: Inter Display 600 for headlines (76 to 84px, tight tracking -0.025em), Inter for body,
-DejaVu Sans Mono uppercase with wide letter spacing for kickers, labels and sources.
-Layout: 88px margins. Kicker top ("PILLAR / NN"). Two line headline, second line in silver.
-Footer: logo tile (58px, radius 14px) + "bylda" wordmark left; source or framework line right.
-Alternate dark (black bg) and pearl (pearl bg, logo with mix-blend-mode: multiply) day to day.
-Styles to rotate: transit route map, data chart, editorial handbook, developer or agent interface,
-phantom or signal visualization, product or data visualization.
-Always: cite the source on the image for any stat, label hypothetical signals as illustrative.
-Never: robots, AI brains, glowing orbs, extra cartoon ghosts, stock photos, clutter, emojis, em dashes.
-Reference files: example_dark_route_map.html, example_pearl_data_chart.html.
+Source of truth: the Bylda website repo (anshpatel102104-ai/Bylda-aiwebsite): web/src/tokens.css, DESIGN-SPEC.md, brand/.
+Start every visual from brand/brand.css and one of the two example files. Never hand roll fonts, colors or logos.
+
+## Canvas
+1080 x 1350 PNG. body class "pearl" (default, the site's main look) or "black". Alternate day to day.
+.frame gives 84px margins. Top row: .eyebrow ("PILLAR / NN") left, .pill right (e.g. SURVEY DATA, ILLUSTRATIVE SIGNALS, SAMPLE DATA).
+
+## Logo (official files only, never typed text)
+Lockup = mark + traced wordmark, bottom left, using the .lockup markup from the examples.
+- Pearl ground: logo/bylda-mark-pearl.png + logo/bylda-wordmark-gunmetal.svg
+- Black ground: logo/bylda-mark-chrome.png + logo/bylda-wordmark-chrome.svg
+The wordmark is uppercase BYLDA with custom letterforms. Never write "bylda" or "Bylda" in a font as a logo.
+
+## Type
+- Lexend (var(--font-brand)): headlines (500, 70 to 80px, -0.03em), body (300 to 400).
+- Inter (var(--font-data)): big numbers and data values, tabular figures.
+- Fira Code (var(--font-mono)): eyebrows, labels, axis text, sources. Uppercase with letter spacing for labels.
+Headline is two lines; second line in .muted.
+
+## Color (tokens in brand.css)
+Pearl #f8f7f5 ground with soft pastel washes, ink #0b0b0c, silver #9b9892 / #6e6c68, black #101012, chrome ramp for marks and ribbons.
+Ink is the only accent on pearl. Data bars: ink for the focus value, silver-300 for comparison.
+Signal colors (improve #2f7d5b, regress #c2413b, attention #c27a1a, info #6a5ad0) only for data states, never decoration.
+White hairline cards (.card), ink cards (.card.ink) for a pull quote, black pill style tags.
+
+## Content rules
+Cite the source on the image for every stat. Label hypothetical or illustrative data with a pill.
+Rotate styles: route map, data chart card, editorial handbook, product UI card (like the site's behavior profile), signal timeline.
+Never: robots, AI brains, glowing orbs, extra ghost drawings, stock photos, emojis, em dashes, clutter.

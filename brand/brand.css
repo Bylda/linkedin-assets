@@ -1,0 +1,64 @@
+/* Bylda brand system for LinkedIn visuals.
+   Source of truth: anshpatel102104-ai/Bylda-aiwebsite (web/src/tokens.css, DESIGN-SPEC.md, brand/).
+   Lexend = brand and headlines. Inter = numbers and data. Fira Code = mono labels. */
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Fira Code"; src: url("fonts/FiraCode-latin.woff2") format("woff2"); font-weight: 300 700; }
+
+:root {
+  --pearl-0: #f8f7f5; --pearl-50: #f2f1ee; --pearl-100: #eae8e4;
+  --silver-200: #e5e3df; --silver-300: #d3d0cb; --silver-500: #9b9892; --silver-600: #6e6c68;
+  --graphite-700: #3a3a3f; --graphite-800: #2a2a2e; --graphite-900: #1b1b1e;
+  --black-raised: #17171a; --black-soft: #101012; --ink: #0b0b0c;
+  --chrome-50: #f1f2f4; --chrome-200: #d9dce1; --chrome-300: #bfc3ca; --chrome-400: #a2a7b0; --chrome-500: #7f858f; --chrome-700: #4a4e56;
+  /* Signal colors: data states only, never decoration */
+  --improve: #2f7d5b; --regress: #c2413b; --attention: #c27a1a; --info: #6a5ad0;
+  --font-brand: "Lexend", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "Inter", Arial, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; }
+body { position: relative; overflow: hidden; font-family: var(--font-brand); -webkit-font-smoothing: antialiased; }
+
+/* Grounds */
+body.pearl { background: var(--pearl-0); color: var(--ink); }
+body.pearl::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(820px 620px at 0% 0%, rgba(214, 206, 238, 0.55), transparent 70%),
+    radial-gradient(760px 600px at 100% 18%, rgba(206, 226, 232, 0.50), transparent 70%),
+    radial-gradient(900px 700px at 70% 105%, rgba(240, 222, 214, 0.60), transparent 70%); }
+body.black { background: var(--black-soft); color: var(--pearl-0); }
+body.black::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(760px 560px at 100% 0%, rgba(191, 195, 202, 0.10), transparent 70%),
+    radial-gradient(700px 600px at 0% 100%, rgba(127, 133, 143, 0.10), transparent 70%); }
+
+.frame { position: absolute; inset: 0; padding: 84px 84px 72px; display: flex; flex-direction: column; }
+
+/* Type */
+.eyebrow { font-family: var(--font-mono); font-size: 18px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.pearl .eyebrow { color: var(--silver-600); }  .black .eyebrow { color: #a9a6a0; }
+.headline { font-family: var(--font-brand); font-weight: 500; font-size: 74px; line-height: 1.06; letter-spacing: -0.03em; }
+.headline .muted { color: var(--silver-500); }
+.black .headline .muted { color: #85827c; }
+.data { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+/* Pills, like the site's SAMPLE DATA tag */
+.pill { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+.pearl .pill { background: #fff; border: 1px solid var(--silver-200); color: var(--ink); }
+.black .pill { background: var(--black-raised); border: 1px solid var(--graphite-800); color: var(--pearl-0); }
+
+/* Cards */
+.card { border-radius: 16px; }
+.pearl .card { background: #fff; border: 1px solid var(--silver-200); box-shadow: 0 18px 40px -24px rgba(11, 11, 12, 0.18); }
+.black .card { background: var(--black-raised); border: 1px solid #26262a; }
+.card.ink { background: var(--ink); color: var(--pearl-0); border: none; }
+
+/* Official logo lockup: mark + traced wordmark (never typed text) */
+.lockup { display: flex; align-items: center; gap: 16px; }
+.lockup .mark { height: 64px; width: auto; }
+.lockup .word { height: 26px; width: auto; }
+.pearl .lockup .mark { filter: drop-shadow(0 2px 6px rgba(11, 11, 12, 0.18)); }

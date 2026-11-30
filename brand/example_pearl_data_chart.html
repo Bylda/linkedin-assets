@@ -1,62 +1,61 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: 1080px; height: 1350px; background: #F3F1EC; color: #0A0A0B; font-family: 'Inter', sans-serif; position: relative; overflow: hidden; }
-  .glow { position: absolute; inset: 0;
-    background:
-      radial-gradient(640px 460px at 92% 4%, rgba(201,194,245,0.30), transparent 70%),
-      radial-gradient(560px 460px at 2% 100%, rgba(241,217,203,0.38), transparent 70%); }
-  .wrap { position: absolute; inset: 0; padding: 88px; }
-  .kicker { font-family: 'DejaVu Sans Mono', monospace; font-size: 20px; letter-spacing: 0.18em; color: #6E727A; text-transform: uppercase; }
-  h1 { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 600; font-size: 80px; line-height: 1.03; letter-spacing: -0.03em; margin-top: 30px; }
-  h1 span { color: #8E929A; }
-  .chart { margin-top: 56px; }
-  .ct { font-size: 25px; font-weight: 500; color: #2A2B2E; }
-  .ct small { display: block; font-family: 'DejaVu Sans Mono', monospace; font-size: 16px; letter-spacing: 0.06em; color: #7D828A; margin-top: 8px; font-weight: 400; }
-  .row { display: grid; grid-template-columns: 170px 1fr; align-items: center; margin-top: 30px; }
-  .rl { font-family: 'DejaVu Sans Mono', monospace; font-size: 16px; letter-spacing: 0.08em; color: #6E727A; text-transform: uppercase; }
-  .track { height: 74px; position: relative; }
-  .bar { height: 74px; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 22px;
-         font-family: 'Inter Display', sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; }
-  .b1 { width: 58%; background: #CFCDC8; color: #45474B; }
-  .b2 { width: 72%; background: #0A0A0B; color: #F3F1EC; }
-  .delta { position: absolute; left: calc(72% + 18px); top: 50%; transform: translateY(-50%); font-family: 'DejaVu Sans Mono', monospace; font-size: 18px; color: #5B4FC4; letter-spacing: 0.04em; }
-  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px; padding-top: 34px; border-top: 1px solid rgba(10,10,11,0.16); }
-  .step b { font-family: 'DejaVu Sans Mono', monospace; font-size: 15px; letter-spacing: 0.16em; color: #5B4FC4; font-weight: 400; }
-  .step p { font-size: 26px; line-height: 1.32; margin-top: 14px; color: #1C1D20; }
-  .pull { margin-top: 84px; padding: 40px 44px; background: #0A0A0B; color: #F3F1EC; border-radius: 6px; font-family: 'Inter Display', sans-serif; font-weight: 500; font-size: 44px; line-height: 1.18; letter-spacing: -0.02em; position: relative; overflow: hidden; }
-  .pull::after { content: ''; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; background: radial-gradient(circle, rgba(201,194,245,0.35), transparent 65%); }
-  .pull span { display: block; font-family: 'DejaVu Sans Mono', monospace; font-size: 15px; letter-spacing: 0.18em; color: #B9B4E0; text-transform: uppercase; font-weight: 400; margin-bottom: 18px; }
-  .pull em { font-style: normal; background: linear-gradient(120deg, #FFFFFF, #D9D4F2 50%, #F4E3D7); -webkit-background-clip: text; color: transparent; }
-  .footer { position: absolute; left: 88px; right: 88px; bottom: 64px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 18px; }
-  .brand img { width: 58px; height: 58px; border-radius: 14px; mix-blend-mode: multiply; }
-  .brand b { font-family: 'Inter Display', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
-  .src { font-family: 'DejaVu Sans Mono', monospace; font-size: 15px; letter-spacing: 0.06em; color: #7D828A; text-align: right; line-height: 1.5; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .headline { margin-top: 44px; }
+  .chart { margin-top: 50px; padding: 36px 40px 40px; }
+  .ch { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 22px; border-bottom: 1px solid var(--silver-200); }
+  .ch b { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ch span { font-family: var(--font-mono); font-size: 14px; color: var(--silver-600); letter-spacing: 0.04em; }
+  .q { font-size: 26px; font-weight: 400; margin-top: 26px; color: var(--ink); }
+  .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; margin-top: 24px; }
+  .rl { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; color: var(--silver-600); text-transform: uppercase; }
+  .track { position: relative; height: 64px; background: var(--pearl-50); border-radius: 8px; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px;
+         font-family: var(--font-data); font-weight: 500; font-size: 34px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .b1 { width: 58%; background: var(--silver-300); color: var(--graphite-800); }
+  .b2 { width: 72%; background: var(--ink); color: var(--pearl-0); }
+  .delta { position: absolute; left: calc(72% + 16px); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 16px; color: var(--ink); }
+  .note { margin-top: 22px; font-family: var(--font-mono); font-size: 14px; color: var(--silver-600); letter-spacing: 0.03em; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 46px; }
+  .step { padding-top: 18px; border-top: 2px solid var(--silver-300); padding-right: 24px; }
+  .step.on { border-top-color: var(--ink); }
+  .step h4 { font-size: 26px; font-weight: 500; }
+  .step p { font-size: 21px; font-weight: 300; color: var(--silver-600); margin-top: 6px; line-height: 1.35; }
+  .pull { margin-top: 46px; padding: 34px 40px; }
+  .pull .eyebrow { color: #a9a6a0; font-size: 14px; }
+  .pull div.t { font-size: 40px; font-weight: 400; line-height: 1.18; letter-spacing: -0.02em; margin-top: 14px; }
+  .pull div.t span { color: #a9a6a0; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+  .src { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; color: var(--silver-600); text-align: right; line-height: 1.6; }
 </style></head>
-<body>
-<div class="glow"></div>
-<div class="wrap">
-  <div class="kicker">Research &nbsp;/&nbsp; Buyer psychology &nbsp;/&nbsp; 02</div>
-  <h1>AI starts the research.<br><span>Proof finishes it.</span></h1>
+<body class="pearl">
+<div class="frame">
+  <div class="top"><div class="eyebrow">Research / Buyer psychology / 02</div><div class="pill">Survey data</div></div>
+  <div class="headline">AI starts the research.<br><span class="muted">Proof finishes it.</span></div>
 
-  <div class="chart">
-    <div class="ct">B2B buyers who verify AI output always or very often
-      <small>94% verify what AI tells them at least some of the time</small></div>
+  <div class="card chart">
+    <div class="ch"><b>Buyer verification</b><span>TrustRadius · 1,862 buyers</span></div>
+    <div class="q">Buyers who verify AI output always or very often</div>
     <div class="row"><div class="rl">Prior report</div><div class="track"><div class="bar b1">58%</div></div></div>
     <div class="row"><div class="rl">2026 report</div><div class="track"><div class="bar b2">72%</div><div class="delta">+14 pts</div></div></div>
+    <div class="note">94% verify what AI tells them at least some of the time</div>
   </div>
 
-  <div class="flow">
-    <div class="step"><b>01 / SHORTLIST</b><p>Forms fast, inside a chat window.</p></div>
-    <div class="step"><b>02 / VERIFY</b><p>Buyers look for people who have actually used it.</p></div>
-    <div class="step"><b>03 / OUTCOME</b><p>The deal follows the story that survives the check.</p></div>
+  <div class="steps">
+    <div class="step"><h4>Shortlist</h4><p>Forms fast in a chat window</p></div>
+    <div class="step on"><h4>Verify</h4><p>Proof from real users</p></div>
+    <div class="step"><h4>Outcome</h4><p>The story that survives wins</p></div>
   </div>
-  <div class="pull"><span>The shift</span>AI didn't remove the trust problem.<br><em>It moved it.</em></div>
-</div>
-<div class="footer">
-  <div class="brand"><img src="logo.png"><b>bylda</b></div>
-  <div class="src">Source: TrustRadius,<br>2026 B2B Buying Disconnect · 1,862 buyers</div>
+
+  <div class="card ink pull">
+    <div class="eyebrow">The shift</div>
+    <div class="t">AI didn't remove the trust problem.<br><span>It moved it.</span></div>
+  </div>
+
+  <div class="foot">
+    <div class="lockup"><img class="mark" src="logo/bylda-mark-pearl.png"><img class="word" src="logo/bylda-wordmark-gunmetal.svg"></div>
+    <div class="src">Source: TrustRadius<br>2026 B2B Buying Disconnect</div>
+  </div>
 </div>
 </body></html>
