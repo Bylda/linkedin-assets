@@ -1,16 +1,16 @@
 # Bylda visual system for LinkedIn
 
 Source of truth: the Bylda website repo (anshpatel102104-ai/Bylda-aiwebsite): web/src/tokens.css, DESIGN-SPEC.md, brand/.
-Start every visual from brand/brand.css and one of the two example files. Never hand roll fonts, colors or logos.
+Start every visual from brand/brand.css and one of the example files (example_pearl_data_chart.html, example_pearl_route_map.html). Never hand roll fonts, colors or logos.
 
 ## Canvas
-1080 x 1350 PNG. body class "pearl" (default, the site's main look) or "black". Alternate day to day.
+1080 x 1350 PNG. ALWAYS body class "pearl" (Dravin's chosen colorway: pearl ground, pastel washes, white hairline cards, ink accents). Do not use the black ground for post visuals.
 .frame gives 84px margins. Top row: .eyebrow ("PILLAR / NN") left, .pill right (e.g. SURVEY DATA, ILLUSTRATIVE SIGNALS, SAMPLE DATA).
 
 ## Logo (official files only, never typed text)
 Lockup = mark + traced wordmark, bottom left, using the .lockup markup from the examples.
 - Pearl ground: logo/bylda-mark-pearl.png + logo/bylda-wordmark-gunmetal.svg
-- Black ground: logo/bylda-mark-chrome.png + logo/bylda-wordmark-chrome.svg
+- (Black ground lockup exists in logo/ but is not used for post visuals.)
 The wordmark is uppercase BYLDA with custom letterforms. Never write "bylda" or "Bylda" in a font as a logo.
 
 ## Type
